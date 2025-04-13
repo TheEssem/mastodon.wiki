@@ -76,3 +76,89 @@ Because Reaction IDs are generally not exposed via any API responses, you will h
   "error": "Record not found"
 }
 ```
+
+#### POST `/api/v1/statuses/:id/react/:emoji`
+Add an emoji reaction to a status.
+
+**Returns:** Status  
+**OAuth:** User token + `write:favourites`  
+**API version history:**  
+v0 - added
+
+**Request path parameters:**
+- `:id`: **Required.** String. The ID of the Status in the database.
+- `:emoji`: **Required.** String. The name of the emoji if it's a custom emoji, otherwise a Unicode emoji character.
+
+**Request headers:**
+- `Authorization`: Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
+
+**Response:**
+- **200 OK:** Added reaction to status or already added same reaction
+```
+{
+  "id": "99734435964706331",
+  "created_at": "2018-03-23T17:38:40.700Z",
+  // ...
+  "reactions": [
+    {
+      "name": "emojo",
+      "me": true,
+      "url": "http://localhost:3000/system/custom_emojis/images/000/000/003/original/4ef8ad9cf89a3e50.png",
+      "static_url": "http://localhost:3000/system/custom_emojis/images/000/000/003/static/4ef8ad9cf89a3e50.png",
+      "count": 1
+    }
+  ],
+  // ...
+}
+```
+- **401 Unauthorized:** Invalid or missing Authorization header
+```
+{
+  "error": "The access token is invalid"
+}
+```
+- **404 Not Found:** Status does not exist or is private
+```
+{
+  "error": "Record not found"
+}
+```
+
+#### POST `/api/v1/statuses/:id/unreact/:emoji`
+Remove an emoji reaction from a status.
+
+**Returns:** Status  
+**OAuth:** User token + `write:favourites`  
+**API version history:**  
+v0 - added
+
+**Request path parameters:**
+- `:id`: **Required.** String. The ID of the Status in the database.
+- `:emoji`: **Required.** String. The name of the emoji if it's a custom emoji, otherwise a Unicode emoji character.
+
+**Request headers:**
+- `Authorization`: Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
+
+**Response:**
+- **200 OK:** Removed reaction from status or did not already add reaction
+```
+{
+  "id": "99734435964706331",
+  "created_at": "2018-03-23T17:38:40.700Z",
+  // ...
+  "reactions": [],
+  // ...
+}
+```
+- **401 Unauthorized:** Invalid or missing Authorization header
+```
+{
+  "error": "The access token is invalid"
+}
+```
+- **404 Not Found:** Status does not exist or is private
+```
+{
+  "error": "Record not found"
+}
+```
