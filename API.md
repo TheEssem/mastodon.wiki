@@ -2,7 +2,7 @@
 
 Here are the current differences in the API compared to vanilla and glitch-soc.
 
-Note that unlike vanilla Mastodon and glitch-soc, Chuckya is purely rolling-release; as such, the version numbers shown in the history are for the internal API versions, which should be accessible through GET `/api/v2/instance` under `api_versions.chuckya`.
+Note that unlike vanilla Mastodon and glitch-soc, Chuckya is purely rolling-release; as such, the version numbers shown in the history are for the internal API versions, which should be accessible through GET `/api/v2/instance` under `api_versions.chuckya`. (v0 indicates that a method, entity, etc. was added before the `api_versions.chuckya` field was made available.)
 
 ## Added methods
 ### Bubble domains
@@ -35,7 +35,7 @@ v0 - added
 #### GET `/api/v1/statuses/:id/reactions`
 View the emoji reactions on a given status.
 
-**Returns:** Array of StatusReaction  
+**Returns:** Array of [Reaction](#Reaction)  
 **OAuth:** Public for public statuses. User token + `read:statuses` for private statuses.  
 **API version history:**  
 v2 - added
@@ -80,7 +80,7 @@ Because Reaction IDs are generally not exposed via any API responses, you will h
 #### POST `/api/v1/statuses/:id/react/:emoji`
 Add an emoji reaction to a status.
 
-**Returns:** Status  
+**Returns:** [Status](#Status)  
 **OAuth:** User token + `write:favourites`  
 **API version history:**  
 v0 - added
@@ -127,7 +127,7 @@ v0 - added
 #### POST `/api/v1/statuses/:id/unreact/:emoji`
 Remove an emoji reaction from a status.
 
-**Returns:** Status  
+**Returns:** [Status](#Status)  
 **OAuth:** User token + `write:favourites`  
 **API version history:**  
 v0 - added
@@ -162,3 +162,85 @@ v0 - added
   "error": "Record not found"
 }
 ```
+
+## Modified entities
+### [Account](https://docs.joinmastodon.org/entities/Reaction/)
+### Added attributes
+- `avatar_description`
+**Description:** Alternate text that describes what is in the avatar, to be used for the visually impaired or when media attachments do not load.  
+**Type:** (NULLABLE) String, or null if alternate text was not provided for the media attachment  
+**API version history:**  
+v0 - added
+
+- `header_description`
+**Description:** Alternate text that describes what is in the header, to be used for the visually impaired or when media attachments do not load.  
+**Type:** (NULLABLE) String, or null if alternate text was not provided for the media attachment  
+**API version history:**  
+v0 - added
+
+### [Instance](https://docs.joinmastodon.org/entities/Instance/)
+#### Added attributes
+- `configuration[polls][allow_media]`
+**Description:** Whether media can be attached alongside polls on this instance.  
+**Type:** Boolean  
+**API version history:**  
+v0 - added
+
+- `configuration[gif_search]`
+**Description:** Info related to GIF search.  
+**Type:** Hash  
+**API version history:**  
+v3 - added
+
+- `configuration[gif_search][enabled]`
+**Description:** Whether GIF search is available on this instance.  
+**Type:** Boolean  
+**API version history:**  
+v3 - added
+
+- `configuration[reactions]`
+**Description:** Limits related to reactions.  
+**Type:** Hash  
+**API version history:**  
+v0 - added
+
+- `configuration[reactions][max_reactions]`
+**Description:** The amount of reactions a single user can react to a single Status with on this instance.  
+**Type:** Integer  
+**API version history:**  
+v0 - added
+
+### [Reaction](https://docs.joinmastodon.org/entities/Reaction/)
+#### Added attributes
+- `account` (OPTIONAL)  
+**Description:** If the reaction was returned via GET `/api/v1/statuses/:id/reactions`: The account that added the reaction.  
+**Type:** [Account](#Account)  
+**API version history:**  
+v2 - added
+
+#### Modified attributes
+- `count` (OPTIONAL)  
+**Description:** If the reaction is an Announcement reaction or part of a Status entity: The total number of users who have added this reaction.  
+**Type:** Integer  
+**API version history:**  
+v2 - made an optional property mutually exclusive to `account`
+
+- `me` (OPTIONAL)  
+**Description:** If there is a currently authorized user and the reaction is an Announcement reaction or part of a Status entity: Have you added this reaction?  
+**Type:** Boolean  
+**API version history:**  
+v2 - made mutually exclusive to `account`
+
+### [Status](https://docs.joinmastodon.org/entities/Status/)
+#### Added attributes
+- `reactions_count`  
+**Description:** How many reactions this status has received.  
+**Type:** Integer  
+**API version history:**  
+v2 - added
+
+- `reactions`
+**Description:** The emoji reactions this status has received.  
+**Type:** Array of [Reaction](#Reaction)  
+**API version history:**  
+v0 - added
