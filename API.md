@@ -165,7 +165,7 @@ v0 - added
 
 ## Modified entities
 ### [Account](https://docs.joinmastodon.org/entities/Reaction/)
-### Added attributes
+#### Added attributes
 - `avatar_description`  
 **Description:** Alternate text that describes what is in the avatar, to be used for the visually impaired or when media attachments do not load.  
 **Type:** (NULLABLE) String, or null if alternate text was not provided for the media attachment  
