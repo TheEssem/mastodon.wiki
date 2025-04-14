@@ -178,6 +178,12 @@ v0 - added
 **API version history:**  
 v0 - added
 
+- `remote_limit_reason` (OPTIONAL)  
+**Description:** An extra attribute returned only when the account is on a remote instance that has been limited. If true: The reason for the limit.  
+**Type:** String  
+**API version history:**  
+v0 - added
+
 ### [Instance](https://docs.joinmastodon.org/entities/Instance/)
 #### Added attributes
 - `api_versions[chuckya]`  
