@@ -2,7 +2,7 @@
 
 Here are the current differences in the API compared to vanilla and glitch-soc.
 
-Note that unlike vanilla Mastodon and glitch-soc, Chuckya is purely rolling-release; as such, the version numbers shown in the history are for the internal API versions, which should be accessible through GET `/api/v2/instance` under `api_versions.chuckya`. (v0 indicates that a method, entity, etc. was added before the `api_versions.chuckya` field was made available.)
+Note that unlike vanilla Mastodon and glitch-soc, Chuckya is purely rolling-release; as such, the version numbers shown in the history are for the internal API versions, which should be accessible through GET `/api/v2/instance` under `api_versions.chuckya`. (v0 indicates that a method, entity, etc. was added before the `api_versions.chuckya` field was made available. [See here.](#Instance))
 
 ## Added methods
 ### Bubble domains
@@ -166,13 +166,13 @@ v0 - added
 ## Modified entities
 ### [Account](https://docs.joinmastodon.org/entities/Reaction/)
 ### Added attributes
-- `avatar_description`
+- `avatar_description`  
 **Description:** Alternate text that describes what is in the avatar, to be used for the visually impaired or when media attachments do not load.  
 **Type:** (NULLABLE) String, or null if alternate text was not provided for the media attachment  
 **API version history:**  
 v0 - added
 
-- `header_description`
+- `header_description`  
 **Description:** Alternate text that describes what is in the header, to be used for the visually impaired or when media attachments do not load.  
 **Type:** (NULLABLE) String, or null if alternate text was not provided for the media attachment  
 **API version history:**  
@@ -180,31 +180,37 @@ v0 - added
 
 ### [Instance](https://docs.joinmastodon.org/entities/Instance/)
 #### Added attributes
-- `configuration[polls][allow_media]`
+- `api_versions[chuckya]`  
+**Description:** Chuckya API version number that this server implements. Added with commit [`f0453c6ddf2c0d112e945b01fffffd3c6ae51e19`](https://github.com/TheEssem/mastodon/commit/f0453c6ddf2c0d112e945b01fffffd3c6ae51e19) on December 16, 2024.  
+**Type:** Integer  
+**API version history:**  
+v1 - added
+
+- `configuration[polls][allow_media]`  
 **Description:** Whether media can be attached alongside polls on this instance.  
 **Type:** Boolean  
 **API version history:**  
 v0 - added
 
-- `configuration[gif_search]`
+- `configuration[gif_search]`  
 **Description:** Info related to GIF search.  
 **Type:** Hash  
 **API version history:**  
 v3 - added
 
-- `configuration[gif_search][enabled]`
+- `configuration[gif_search][enabled]`  
 **Description:** Whether GIF search is available on this instance.  
 **Type:** Boolean  
 **API version history:**  
 v3 - added
 
-- `configuration[reactions]`
+- `configuration[reactions]`  
 **Description:** Limits related to reactions.  
 **Type:** Hash  
 **API version history:**  
 v0 - added
 
-- `configuration[reactions][max_reactions]`
+- `configuration[reactions][max_reactions]`  
 **Description:** The amount of reactions a single user can react to a single Status with on this instance.  
 **Type:** Integer  
 **API version history:**  
@@ -239,7 +245,7 @@ v2 - made mutually exclusive to `account`
 **API version history:**  
 v2 - added
 
-- `reactions`
+- `reactions`  
 **Description:** The emoji reactions this status has received.  
 **Type:** Array of [Reaction](#Reaction)  
 **API version history:**  
