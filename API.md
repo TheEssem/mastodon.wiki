@@ -224,6 +224,12 @@ v0 - added
 
 ### [Reaction](https://docs.joinmastodon.org/entities/Reaction/)
 #### Added attributes
+- `id` (OPTIONAL)
+**Description:** If the reaction was returned via GET `/api/v1/statuses/:id/reactions`: The ID of the reaction.  
+**Type:** String  
+**API version history:**  
+v4 - added
+
 - `account` (OPTIONAL)  
 **Description:** If the reaction was returned via GET `/api/v1/statuses/:id/reactions`: The account that added the reaction.  
 **Type:** [Account](#Account)  
