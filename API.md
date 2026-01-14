@@ -210,6 +210,12 @@ v3 - added
 **API version history:**  
 v3 - added
 
+- `configuration[gif_search][provider]`  
+**Description:** If GIF search is available on this instance, the search provider in use.  
+**Type:** (NULLABLE) String, or null if GIF search is unavailable  
+**API version history:**  
+v5 - added
+
 - `configuration[reactions]`  
 **Description:** Limits related to reactions.  
 **Type:** Hash  
