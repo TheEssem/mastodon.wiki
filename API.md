@@ -6,7 +6,7 @@ Note that unlike vanilla Mastodon and glitch-soc, Chuckya is purely rolling-rele
 
 ## Added methods
 ### Bubble domains
-#### GET `/api/v1/instances/bubble_domains`
+#### GET `/api/v1/instance/bubble_domains`
 Domains the instance has added to their bubble timeline.
 
 **Returns:** Array of String  
